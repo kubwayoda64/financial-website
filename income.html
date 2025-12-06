@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Personal Tracker - Add Income</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom Properties/Variables */
+:root {
+    --color-primary: #1ac786; /* Bright Green (Income/Primary Action) */
+    --color-text-dark: #333;
+    --color-text-light: #666;
+    --color-bg-light: #f7f9fb;
+    --color-bg-white: #ffffff;
+    --color-income: #1ac786;
+    --color-expense: #e74c3c;
+    --color-border: #eee;
+    --sidebar-width: 250px;
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--color-bg-light);
+    color: var(--color-text-dark);
+}
+
+/* --- App Layout (Background Context) --- */
+.app-container { display: flex; min-height: 100vh; }
+.sidebar { width: var(--sidebar-width); background-color: var(--color-bg-white); padding: 30px 20px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--color-border); flex-shrink: 0; }
+.main-content { flex-grow: 1; padding: 30px 40px; filter: blur(2px); pointer-events: none; }
+.nav-item.active { background-color: var(--color-primary); color: var(--color-bg-white); }
+/* End of background context styles */
+
+/* --- MODAL STYLES --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+
+.modal-content {
+    background-color: var(--color-bg-white); padding: 30px; border-radius: 15px;
+    width: 90%; max-width: 480px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex; flex-direction: column;
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--color-border); padding-bottom: 15px; margin-bottom: 20px; position: relative;
+}
+
+.modal-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 5px; }
+.modal-subtitle { color: var(--color-text-light); font-size: 0.95rem; }
+.close-btn { position: absolute; top: 0; right: 0; font-size: 1.2rem; color: var(--color-text-light); cursor: pointer; }
+
+
+/* --- Toggle Switch (Income Active) --- */
+.toggle-switch {
+    display: flex; background-color: var(--color-bg-light); border-radius: 8px;
+    padding: 5px; margin-bottom: 25px;
+}
+
+.toggle-btn {
+    flex: 1; border: none; background: none; padding: 10px 0; border-radius: 6px;
+    font-weight: 600; color: var(--color-text-light); cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.toggle-btn.active {
+    background-color: var(--color-bg-white);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    color: var(--color-text-dark);
+}
+
+/* --- Form Groups --- */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--color-text-dark); }
+.form-group input, .form-group select {
+    width: 100%; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: 8px;
+    font-size: 1rem; background-color: var(--color-bg-white); color: var(--color-text-dark); outline: none;
+}
+.date-input-wrapper { position: relative; }
+.date-input-wrapper input { padding-right: 40px; }
+.date-input-wrapper i { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--color-text-light); }
+
+
+/* --- Receipt Upload Box --- */
+.receipt-upload-box {
+    border: 2px dashed var(--color-border); border-radius: 8px; padding: 30px 20px;
+    text-align: center; cursor: pointer;
+}
+.receipt-upload-box i { font-size: 1.5rem; color: var(--color-text-light); margin-bottom: 10px; }
+.receipt-upload-box p { color: var(--color-text-light); font-size: 0.9rem; }
+
+
+/* --- Action Buttons --- */
+.modal-actions {
+    display: flex; justify-content: flex-end; gap: 10px; padding-top: 10px;
+}
+
+.action-btn {
+    padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; font-size: 1rem;
+}
+
+.cancel-btn {
+    background-color: var(--color-bg-light); color: var(--color-text-dark);
+}
+
+.submit-btn {
+    background-color: var(--color-primary); /* Green for Add Income */
+    color: white;
+}
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <p>Finance</p>
+                <small>Personal Tracker</small>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-item">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-exchange-alt"></i> Transactions
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </nav>
+            <div class="sign-out">
+                <a href="#"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h1>Transactions</h1>
+            <p class="subtitle">View and manage all your financial transactions</p>
+
+            <section class="filter-bar">
+                <div class="search-input">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search transactions...">
+                </div>
+                <div class="category-dropdown"><select><option>All Categories</option></select></div>
+                <button class="add-transaction-btn">
+                    <i class="fas fa-plus"></i> Add Transaction
+                </button>
+            </section>
+            
+            <section class="transaction-list">
+                <div class="transaction-item card">
+                    <div class="icon-text">
+                        <i class="fas fa-money-bill-wave icon-bg-green"></i>
+                        <div><p class="title">Monthly Salary</p><small>Salary</small></div>
+                    </div>
+                    <div class="amount income">
+                        <p>+ $5,000.00</p><small>Nov 29</small>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay active">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add Transaction</h2>
+                <p class="modal-subtitle">Record a new income or expense transaction</p>
+                <i class="fas fa-times close-btn"></i>
+            </div>
+
+            <div class="toggle-switch">
+                <a href="new-trans.html"><button class="toggle-btn" id="expense-btn">Expense</button></a>
+                <button class="toggle-btn active" id="income-btn">Income</button>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label for="amount">Amount *</label>
+                    <input type="number" id="amount" placeholder="$ 0.00" value="0.00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" required>
+                        <option>Salary</option>
+                        <option>Freelance</option>
+                        <option>Investment</option>
+                        </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date *</label>
+                    <div class="date-input-wrapper">
+                        <input type="text" id="date" value="12/01/2025" required>
+                        <i class="far fa-calendar-alt"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <input type="text" id="description" placeholder="e.g., Client payment, Monthly salary..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>Receipt (Optional)</label>
+                    <div class="receipt-upload-box">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload receipt image</p>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="action-btn cancel-btn">Cancel</button>
+                    <button type="submit" class="action-btn submit-btn">Add Income</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

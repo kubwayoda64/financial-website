@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create Account</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Inter",sans-serif;}
+body{background:#f8fafb;color:#1f2937;}
+
+.container{display:flex;min-height:100vh;padding:40px;gap:60px;}
+.left{width:50%;padding-top:100px;}
+.icon-box{background:#e6faf1;width:70px;height:70px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.icon{font-size:32px;}
+.left h1{font-size:40px;font-weight:700;}
+.left p{margin:20px 0;font-size:17px;line-height:1.6;}
+.features li{margin-top:14px;font-size:16px;list-style:disc;margin-left:20px;color:#0d9f57;}
+
+.right{width:50%;display:flex;justify-content:center;align-items:center;}
+.card{width:380px;background:#fff;padding:30px;border-radius:14px;box-shadow:0 5px 20px rgba(0,0,0,0.05);}
+.tab{display:flex;margin-bottom:20px;}
+.tab a{flex:1;text-align:center;padding:12px;background:#f1f5f9;border-radius:8px;text-decoration:none;color:#64748b;}
+.tab a.active{background:#fff;color:#111;font-weight:bold;}
+
+label{display:block;margin-top:12px;margin-bottom:5px;color:#374151;}
+input{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:10px;font-size:15px;}
+
+small{font-size:12px;color:#6b7280;}
+
+.btn-primary{width:100%;background:#0bb36c;color:#fff;padding:12px;border:none;border-radius:8px;font-size:16px;cursor:pointer;}
+
+.terms{text-align:center;margin-top:10px;font-size:13px;color:#6b7280;}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <div class="left">
+    <div class="icon-box"><span class="icon">📈</span></div>
+    <h1>Manage Your Money</h1>
+    <p>Track expenses, visualize spending patterns, and take control of your finances.</p>
+
+    <ul class="features">
+      <li>Real-time expense tracking</li>
+      <li>Smart analytics & insights</li>
+      <li>Export & backup your data</li>
+    </ul>
+  </div>
+
+  <div class="right">
+    <div class="card">
+      <div class="tab">
+        <a href="login.html">Sign In</a>
+        <a class="active">Create Account</a>
+      </div>
+
+      <form>
+        <label>Full Name</label>
+        <input type="text" placeholder="John Doe" />
+
+        <label>Email</label>
+        <input type="email" placeholder="you@example.com" />
+
+        <label>Password</label>
+        <input type="password" placeholder="••••••••" />
+        <small>Password must be at least 8 characters</small>
+
+        <button type="submit" class="btn-primary">Create Account</button>
+
+        <p class="terms">By signing up, you agree to our Terms & Privacy Policy</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
